@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore molecular biology, genetics, and synthetic biology through interactive science projects by sioya bio.">
+  <meta name="theme-color" content="#fff8fc">
+
+  <title>sioya bio ♡ — where science blooms</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="#" class="logo">
+      sioya bio <span aria-hidden="true">✿</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">our garden</a>
+      <a href="#simulator">the lab</a>
+      <a href="#learn">field notes</a>
+      <a href="#sources">sources</a>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <header class="hero botanical-hero">
+
+    <span class="flower flower-one" aria-hidden="true">✿</span>
+    <span class="flower flower-two" aria-hidden="true">❀</span>
+    <span class="flower flower-three" aria-hidden="true">✽</span>
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        <span aria-hidden="true">✿</span>
+        A GARDEN OF SCIENCE
+        <span aria-hidden="true">✿</span>
+      </span>
+
+      <h1>where science <span>blooms.</span></h1>
+
+      <p>
+        Exploring biology through curiosity, creativity,
+        and the discoveries that connect the natural world.
+      </p>
+
+      <a href="#simulator" class="main-button">
+        explore the lab ♡
+      </a>
+
+      <div class="hero-subtitle">
+        BIOLOGY · CURIOSITY · DISCOVERY
+      </div>
+
+    </div>
+
+    <div class="hero-bottom-flower" aria-hidden="true">❀</div>
+
+  </header>
+
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about" class="section botanical-about">
+
+      <div class="section-label">
+        01 / ABOUT SIOYA BIO
+        <span aria-hidden="true">✿</span>
+      </div>
+
+      <div class="about-layout">
+
+        <div class="about-text">
+
+          <span class="script-accent">meet the people behind the project...</span>
+
+          <h2>welcome to our garden.</h2>
+
+          <p>
+            Hi! We're Arya and Sionne, two friends interested
+            in biology and the science behind the world around us.
+            We created sioya bio to explore scientific concepts,
+            share what we're learning, and make biology more
+            approachable through interactive projects.
+          </p>
+
+          <p>
+            From genetics and molecular biology to synthetic
+            biology, we're interested in how scientific ideas
+            can grow into discoveries and real-world applications.
+          </p>
+
+          <div class="about-signature">
+            Arya & Sionne ♡
+          </div>
+
+        </div>
+
+
+        <div class="botanical-art">
+
+          <span class="art-flower" aria-hidden="true">✿</span>
+          <span class="art-small" aria-hidden="true">❀</span>
+
+          <span class="art-caption">
+            GROW · LEARN · DISCOVER
+          </span>
+
+          <div class="art-dna" aria-hidden="true">〰 ♡ 〰</div>
+
+        </div>
+
+      </div>
+
+
+      <div class="fact-card">
+
+        <span class="fact-icon" aria-hidden="true">✿</span>
+
+        <div>
+          <strong>curiosity drives discovery.</strong>
+
+          <p>
+            Scientific progress begins with questions.
+            Observing, experimenting, and learning from
+            evidence help us understand the world around us.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- FEATURED SIMULATOR -->
+    <section id="simulator" class="sim-section section">
+
+      <div class="section-label">
+        02 / THE INTERACTIVE LAB
+        <span aria-hidden="true">✿</span>
+      </div>
+
+
+      <div class="center-heading">
+
+        <span class="script-accent">explore molecular biology...</span>
+
+        <h2>pcr. in bloom ♡</h2>
+
+        <p>
+          Discover how polymerase chain reaction (PCR)
+          uses repeated temperature changes to amplify
+          a specific DNA sequence.
+        </p>
+
+      </div>
+
+
+
+      <div class="simulator">
+
+        <div class="sim-top">
+
+          <span>
+            ♡ SIOYA BIO RESEARCH LAB
+          </span>
+
+          <span id="cycle-display">
+            CYCLE 01 / 05
+          </span>
+
+        </div>
+
+
+
+        <!-- TEMPERATURE -->
+        <div class="temperature-card">
+
+          <span class="small-label">
+            CURRENT TEMPERATURE
+          </span>
+
+          <div class="temperature">
+            <span id="temperature">95</span>
+            <span>°C</span>
+          </div>
+
+          <div class="temp-line">
+            <div id="temp-progress"></div>
+          </div>
+
+          <span id="stage-status">
+            DENATURATION
+          </span>
+
+        </div>
+
+
+
+        <!-- DNA VISUALIZATION -->
+        <div
+          class="dna-visual"
+          id="dna-visual"
+          role="img"
+          aria-label="DNA visualization showing the current stage of PCR"
+        >
+
+          <div class="dna-strand strand-one">
+            <span>ATGCCGTA</span>
+          </div>
+
+          <div class="dna-strand strand-two">
+            <span>TACGGCAT</span>
+          </div>
+
+          <div class="dna-label" id="dna-label">
+            double-stranded DNA
+          </div>
+
+        </div>
+
+
+
+        <!-- PCR STAGES -->
+        <div class="stage-buttons">
+
+          <button
+            class="stage-button active"
+            data-stage="0"
+            type="button"
+            aria-label="View denaturation stage"
+          >
+            <span>01</span>
+            Denaturation
+          </button>
+
+          <button
+            class="stage-button"
+            data-stage="1"
+            type="button"
+            aria-label="View annealing stage"
+          >
+            <span>02</span>
+            Annealing
+          </button>
+
+          <button
+            class="stage-button"
+            data-stage="2"
+            type="button"
+            aria-label="View extension stage"
+          >
+            <span>03</span>
+            Extension
+          </button>
+
+        </div>
+
+
+
+        <!-- STAGE INFORMATION -->
+        <div class="stage-info">
+
+          <span class="small-label" id="step-number">
+            STAGE 01
+          </span>
+
+          <h3 id="stage-title">
+            Denaturation
+          </h3>
+
+          <p id="stage-description">
+            The DNA is heated, causing hydrogen bonds
+            between complementary bases to break.
+            The double-stranded DNA separates into two strands.
+          </p>
+
+          <div class="temperature-note">
+
+            <span aria-hidden="true">✿</span>
+
+            <span id="stage-temp">
+              Approximately 95°C
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- SIMULATOR CONTROLS -->
+        <div class="sim-controls">
+
+          <button
+            id="previous-button"
+            class="secondary-button"
+            type="button"
+          >
+            ← previous
+          </button>
+
+          <button
+            id="next-button"
+            class="main-button"
+            type="button"
+          >
+            next stage →
+          </button>
+
+        </div>
+
+
+        <div class="cycle-controls">
+
+          <button
+            id="complete-button"
+            class="complete-button"
+            type="button"
+          >
+            complete cycle ♡
+          </button>
+
+          <button
+            id="reset-button"
+            class="reset-button"
+            type="button"
+          >
+            reset
+          </button>
+
+        </div>
+
+
+
+        <!-- PROGRESS -->
+        <div class="progress-section">
+
+          <div class="progress-heading">
+
+            <span>
+              YOUR PROGRESS
+              <span aria-hidden="true">✿</span>
+            </span>
+
+            <span id="progress-text">
+              0 / 5 cycles
+            </span>
+
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Completed PCR cycles"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+            id="cycle-progress"
+          >
+            <div id="progress-bar"></div>
+          </div>
+
+        </div>
+
+
+
+        <!-- RESULTS -->
+        <div class="results">
+
+          <span class="small-label">
+            ESTIMATED DNA COPIES
+          </span>
+
+          <div id="copy-count">
+            1
+          </div>
+
+          <p id="copy-caption">
+            Ready to begin your experiment!
+          </p>
+
+          <p class="results-note">
+            This is an idealized model assuming DNA doubles
+            during every cycle. Actual PCR efficiency varies.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- FIELD NOTES -->
+    <section id="learn" class="learn-section section">
+
+      <div class="section-label">
+        03 / FIELD NOTES
+        <span aria-hidden="true">✿</span>
+      </div>
+
+
+      <div class="center-heading">
+
+        <span class="script-accent">the building blocks of PCR...</span>
+
+        <h2>inside the reaction.</h2>
+
+        <p>
+          PCR relies on several essential components
+          that work together to produce new DNA copies.
+        </p>
+
+      </div>
+
+
+
+      <div class="ingredient-grid">
+
+
+        <article class="ingredient">
+
+          <span aria-hidden="true">🧬</span>
+
+          <h3>DNA template</h3>
+
+          <p>
+            The original DNA molecule containing
+            the sequence being amplified.
+          </p>
+
+          <span class="card-flower" aria-hidden="true">✿</span>
+
+        </article>
+
+
+
+        <article class="ingredient">
+
+          <span aria-hidden="true">❀</span>
+
+          <h3>Primers</h3>
+
+          <p>
+            Short DNA sequences that bind to complementary
+            regions and identify where DNA synthesis begins.
+          </p>
+
+          <span class="card-flower" aria-hidden="true">✿</span>
+
+        </article>
+
+
+
+        <article class="ingredient">
+
+          <span aria-hidden="true">♡</span>
+
+          <h3>Taq polymerase</h3>
+
+          <p>
+            A heat-stable enzyme that adds nucleotides
+            to build new complementary DNA strands.
+          </p>
+
+          <span class="card-flower" aria-hidden="true">✿</span>
+
+        </article>
+
+
+
+        <article class="ingredient">
+
+          <span aria-hidden="true">✽</span>
+
+          <h3>dNTPs</h3>
+
+          <p>
+            Deoxyribonucleotide triphosphates, the
+            building blocks used to synthesize DNA.
+          </p>
+
+          <span class="card-flower" aria-hidden="true">✿</span>
+
+        </article>
+
+
+      </div>
+
+
+
+      <div class="closing-note">
+
+        <span aria-hidden="true">❀</span>
+
+        <h2>keep questioning. keep discovering.</h2>
+
+        <p>
+          Every discovery begins with a question.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- SCIENTIFIC SOURCES -->
+    <section id="sources" class="section sources-section">
+
+      <div class="section-label">
+        04 / REFERENCES
+        <span aria-hidden="true">✿</span>
+      </div>
+
+      <div class="center-heading">
+
+        <span class="script-accent">science starts with evidence...</span>
+
+        <h2>explore the research.</h2>
+
+        <p>
+          Learn more about PCR and the molecular biology
+          concepts explored in this interactive project.
+        </p>
+
+      </div>
+
+
+      <div class="sources-list">
+
+        <article class="source-item">
+
+          <h3>Polymerase Chain Reaction (PCR)</h3>
+
+          <p>
+            An overview of PCR and its role in molecular biology.
+          </p>
+
+          <a
+            href="https://www.genome.gov/genetics-glossary/Polymerase-Chain-Reaction"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            National Human Genome Research Institute →
+          </a>
+
+        </article>
+
+
+        <article class="source-item">
+
+          <h3>PCR: Principles and Applications</h3>
+
+          <p>
+            Further reading about DNA amplification and
+            the principles behind polymerase chain reaction.
+          </p>
+
+          <a
+            href="https://www.ncbi.nlm.nih.gov/books/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            NCBI Bookshelf →
+          </a>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-flower" aria-hidden="true">✿</div>
+
+    <a href="#" class="logo">
+      sioya bio ♡
+    </a>
+
+    <p>where science blooms.</p>
+
+    <span>
+      made with ♡ by sioya · 2026
+    </span>
+
+  </footer>
+
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
