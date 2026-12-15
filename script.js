@@ -1,11 +1,10 @@
-
 // ==========================================
 // SIOYA BIO — PCR SIMULATOR
 // where science blooms ♡
 // ==========================================
 
-
 // PCR STAGES
+
 const stages = [
   {
     name: "Denaturation",
@@ -19,22 +18,23 @@ const stages = [
     name: "Annealing",
     temperature: 55,
     description:
-      "The temperature is lowered so that primers can bind to their complementary sequences on the separated DNA strands.",
-    label: "Primers bind to DNA",
+      "The temperature is lowered so that short primers can attach to their complementary sequences on the separated DNA strands.",
+    label: "Primers bind to the separated strands",
     visual: "annealed"
   },
   {
     name: "Extension",
     temperature: 72,
     description:
-      "Taq polymerase adds complementary nucleotides to the primers, building new DNA strands and producing DNA copies.",
-    label: "New DNA strands are synthesized",
-    visual: "annealed"
+      "Taq polymerase adds complementary nucleotides to the primers, extending them to build new DNA strands.",
+    label: "New DNA strands are extended",
+    visual: "extension"
   }
 ];
 
 
 // SIMULATOR SETTINGS
+
 let currentStage = 0;
 let completedCycles = 0;
 
@@ -42,6 +42,7 @@ const totalCycles = 5;
 
 
 // HTML ELEMENTS
+
 const temperature = document.getElementById("temperature");
 const tempProgress = document.getElementById("temp-progress");
 const stageStatus = document.getElementById("stage-status");
@@ -61,7 +62,6 @@ const cycleDisplay = document.getElementById("cycle-display");
 const progressText = document.getElementById("progress-text");
 const progressBar = document.getElementById("progress-bar");
 
-// Added in the updated HTML for accessibility
 const cycleProgress = document.getElementById("cycle-progress");
 
 const previousButton = document.getElementById("previous-button");
@@ -69,8 +69,13 @@ const nextButton = document.getElementById("next-button");
 const completeButton = document.getElementById("complete-button");
 const resetButton = document.getElementById("reset-button");
 
+const stageButtons = Array.from(
+  document.querySelectorAll(".stage-button")
+);
 
-// CHECK THAT THE REQUIRED HTML ELEMENTS EXIST
+
+// CHECK REQUIRED HTML ELEMENTS
+
 const requiredElements = [
   temperature,
   tempProgress,
@@ -92,7 +97,7 @@ const requiredElements = [
   resetButton
 ];
 
-if (requiredElements.some(element => !element)) {
+if (requiredElements.some((element) => !element)) {
   console.error(
     "PCR Simulator could not initialize. Check that the HTML element IDs match script.js."
   );
@@ -105,55 +110,66 @@ if (requiredElements.some(element => !element)) {
   function updateSimulator() {
 
     const stage = stages[currentStage];
+    const experimentComplete = completedCycles === totalCycles;
+
 
     // UPDATE TEMPERATURE
+
     temperature.textContent = stage.temperature;
 
     tempProgress.style.width =
-      stage.temperature + "%";
+      `${stage.temperature}%`;
 
 
     // UPDATE STAGE INFORMATION
+
     stageTitle.textContent = stage.name;
 
     stageDescription.textContent =
       stage.description;
 
     stageTemp.textContent =
-      "Approximately " + stage.temperature + "°C";
+      `Approximately ${stage.temperature}°C`;
 
     stageStatus.textContent =
       stage.name.toUpperCase();
 
     stepNumber.textContent =
-      "STAGE 0" + (currentStage + 1);
+      `STAGE 0${currentStage + 1}`;
 
 
     // UPDATE DNA ILLUSTRATION
+
+    // Annealing keeps the DNA strands separated
+    // and displays primer markers.
+    //
+    // Extension lengthens those markers to represent
+    // new DNA strand synthesis.
+
     dnaVisual.className =
-      "dna-visual " + stage.visual;
+      `dna-visual ${stage.visual}`;
 
     dnaLabel.textContent =
       stage.label;
 
 
     // UPDATE STAGE BUTTONS
-    document.querySelectorAll(".stage-button").forEach(
-      (button, index) => {
 
-        const isActive = index === currentStage;
+    stageButtons.forEach((button, index) => {
 
-        button.classList.toggle("active", isActive);
+      const isActive = index === currentStage;
 
-        button.setAttribute(
-          "aria-pressed",
-          String(isActive)
-        );
-      }
-    );
+      button.classList.toggle("active", isActive);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
+    });
 
 
     // UPDATE NAVIGATION BUTTONS
+
     previousButton.disabled =
       currentStage === 0;
 
@@ -162,11 +178,22 @@ if (requiredElements.some(element => !element)) {
 
 
     // UPDATE CYCLE DISPLAY
-    cycleDisplay.textContent =
-      `CYCLE ${String(completedCycles + 1).padStart(2, "0")} / ${String(totalCycles).padStart(2, "0")}`;
+
+    if (experimentComplete) {
+
+      cycleDisplay.textContent =
+        "EXPERIMENT COMPLETE ♡";
+
+    } else {
+
+      cycleDisplay.textContent =
+        `CYCLE ${String(completedCycles + 1).padStart(2, "0")} / ` +
+        `${String(totalCycles).padStart(2, "0")}`;
+    }
 
 
     // UPDATE PROGRESS
+
     const progress =
       (completedCycles / totalCycles) * 100;
 
@@ -174,24 +201,30 @@ if (requiredElements.some(element => !element)) {
       `${completedCycles} / ${totalCycles} cycles`;
 
     progressBar.style.width =
-      progress + "%";
+      `${progress}%`;
 
-    // Keep the accessible progress indicator updated
     if (cycleProgress) {
+
       cycleProgress.setAttribute(
         "aria-valuenow",
-        completedCycles
+        String(completedCycles)
       );
     }
 
 
     // UPDATE IDEALIZED DNA COPY COUNT
+
     const copies = Math.pow(2, completedCycles);
 
     copyCount.textContent =
       copies.toLocaleString();
 
-    if (completedCycles === 0) {
+    if (experimentComplete) {
+
+      copyCaption.textContent =
+        "All five demonstration cycles are complete.";
+
+    } else if (completedCycles === 0) {
 
       copyCaption.textContent =
         "Ready to begin your experiment!";
@@ -204,28 +237,14 @@ if (requiredElements.some(element => !element)) {
 
 
     // UPDATE COMPLETE CYCLE BUTTON
+
     completeButton.disabled =
-      currentStage !== 2 ||
-      completedCycles === totalCycles;
+      currentStage !== stages.length - 1 ||
+      experimentComplete;
 
-
-    // EXPERIMENT COMPLETION
-    if (completedCycles === totalCycles) {
-
-      cycleDisplay.textContent =
-        "EXPERIMENT COMPLETE ♡";
-
-      completeButton.textContent =
-        "experiment complete!";
-
-      copyCaption.textContent =
-        "You've completed all five cycles. Wonderful work!";
-
-    } else {
-
-      completeButton.textContent =
-        "complete cycle ♡";
-    }
+    completeButton.textContent = experimentComplete
+      ? "experiment complete!"
+      : "complete cycle ♡";
   }
 
 
@@ -233,27 +252,25 @@ if (requiredElements.some(element => !element)) {
   // STAGE SELECTION
   // ==========================================
 
-  document.querySelectorAll(".stage-button").forEach(
-    button => {
+  stageButtons.forEach((button) => {
 
-      button.addEventListener("click", () => {
+    button.addEventListener("click", () => {
 
-        const selectedStage =
-          Number(button.dataset.stage);
+      const selectedStage =
+        Number(button.dataset.stage);
 
-        if (
-          Number.isInteger(selectedStage) &&
-          selectedStage >= 0 &&
-          selectedStage < stages.length
-        ) {
+      if (
+        Number.isInteger(selectedStage) &&
+        selectedStage >= 0 &&
+        selectedStage < stages.length
+      ) {
 
-          currentStage = selectedStage;
+        currentStage = selectedStage;
 
-          updateSimulator();
-        }
-      });
-    }
-  );
+        updateSimulator();
+      }
+    });
+  });
 
 
   // ==========================================
@@ -264,7 +281,7 @@ if (requiredElements.some(element => !element)) {
 
     if (currentStage < stages.length - 1) {
 
-      currentStage++;
+      currentStage += 1;
 
       updateSimulator();
     }
@@ -279,7 +296,7 @@ if (requiredElements.some(element => !element)) {
 
     if (currentStage > 0) {
 
-      currentStage--;
+      currentStage -= 1;
 
       updateSimulator();
     }
@@ -297,9 +314,9 @@ if (requiredElements.some(element => !element)) {
       completedCycles < totalCycles
     ) {
 
-      completedCycles++;
+      completedCycles += 1;
 
-      // Start the next cycle at denaturation
+      // Start the next cycle at denaturation.
       currentStage = 0;
 
       updateSimulator();

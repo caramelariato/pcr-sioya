@@ -1115,38 +1115,13 @@ footer > span {
 
 
 
+
 /* ==========================================
-   CUSTOM CURSORS — SIOYA BIO
+   CUSTOM CURSOR — SIOYA BIO
    ========================================== */
 
-/* Normal browsing cursor */
 html,
 body,
 body * {
-  cursor: url("./assets/light-cursor.png") 4 4, auto !important;
-}
-
-/* Clickable elements use the alternate cursor */
-a[href],
-button:not(:disabled),
-input:not(:disabled),
-textarea:not(:disabled),
-select:not(:disabled),
-summary,
-label[for],
-[role="button"]:not([aria-disabled="true"]),
-[role="link"]:not([aria-disabled="true"]),
-[onclick],
-.clickable {
-  cursor: url("./assets/dark-cursor.png") 4 4, pointer !important;
-}
-
-/* Disabled controls */
-button:disabled,
-input:disabled,
-textarea:disabled,
-select:disabled,
-[aria-disabled="true"] {
-  cursor: not-allowed !important;
-/* Cursor test */
+  cursor: url("./assets/cursor.png") 4 4, auto !important;
 }
