@@ -1092,4 +1092,20 @@ footer > span {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  /* Custom cursor */
+* {
+    cursor: url("assets/light-cursor.png") 4 4, auto;
+}
+
+/* Cursor when hovering over clickable elements */
+a, button, input, select, textarea {
+    cursor: url("assets/light-cursor.png") 4 4, pointer;
+}
+* {
+    cursor: url("assets/light-cursor.png") 4 4, auto;
+}
+
+a, button {
+    cursor: url("assets/dark-cursor.png") 4 4, pointer;
+}
 }
